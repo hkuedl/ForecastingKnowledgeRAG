@@ -2,7 +2,7 @@
 
 ## Paper and Framework
 
-This repository provides the implementation of **Evidence-Grounded Knowledge Support for Load Forecasting Using Retrieval-Augmented LLMs**.
+This repository provides the implementation of the research paper **Evidence-Grounded Knowledge Support for Load Forecasting Using Retrieval-Augmented LLMs**.
 
 The framework makes knowledge from load forecasting literature accessible through **professional question answering** and **scenario-specific method recommendation**. It brings together source passages and structured relationships across studies, helping users understand research findings and assess their relevance to a forecasting problem. Responses are grounded in the retrieved evidence and cite the supporting literature.
 
