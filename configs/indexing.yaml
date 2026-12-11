@@ -1,0 +1,9 @@
+# Chunking, BM25 and embedding settings.
+chunk_max_tokens: 800
+tokenizer: cl100k_base
+cross_section_chunks: false
+chunk_overlap_tokens: 0
+bm25_k1: 1.2
+bm25_b: 0.75
+embedding_batch_size: 64
+normalize_embeddings: true

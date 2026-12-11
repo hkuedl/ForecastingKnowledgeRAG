@@ -1,0 +1,12 @@
+schema_version: '1.0'
+concept_schema: schemas/concepts.json
+relation_schema: schemas/relations.json
+concept_prompt: prompts/concept_extraction.txt
+relation_prompt: prompts/relation_extraction.txt
+section_prompt: prompts/section_grouping.txt
+# Request settings.
+workers: 1
+max_output_tokens: 16000
+
+# Use llm for section organization or headings for Markdown-only parsing.
+section_mode: llm

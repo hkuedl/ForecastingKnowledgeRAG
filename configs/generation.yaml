@@ -1,0 +1,9 @@
+answer_schema: schemas/answer.json
+qa_prompt: prompts/qa.txt
+recommendation_prompt: prompts/recommendation.txt
+require_claim_citations: true
+# Evidence budget and generation limits.
+max_evidence_tokens: 24000
+max_output_tokens: 4000
+
+overflow_policy: error

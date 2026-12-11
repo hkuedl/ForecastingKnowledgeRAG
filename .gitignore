@@ -1,0 +1,33 @@
+# Local inputs and generated artifacts
+*.[pP][dD][fF]
+/data/*
+!/data/papers/
+/data/papers/*
+!/data/papers/.gitkeep
+/runs/
+*.sqlite
+*.sqlite-*
+*.npz
+*.log
+
+# Credentials
+.env
+.env.*
+*.key
+*.pem
+
+# Python and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Editor files
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,26 @@
+# Retrieval ranks start at 1.
+sparse_top_k: 30
+dense_top_k: 30
+rrf_k: 60
+text_initial_top_k: 20
+seed_top_k_per_concept: 5
+graph_initial_top_k: 20
+ppr_alpha: 0.85
+relation_lambda: 1.0
+ppr_tolerance: 1.0e-8
+ppr_max_iterations: 200
+# Method boundaries.
+include_paper_nodes: false
+dangling_distribution: personalization
+expansion_hops: 1
+text_evidence_limit: 10
+graph_evidence_limit: 10
+graph_chunk_score: max_initial_concept_ppr
+deduplicate_after_branch_selection: true
+semantic_link_candidates_in_evidence: false
+
+rewrite_prompt: prompts/query_rewriting.txt
+parse_prompt: prompts/query_parsing.txt
+analysis_max_output_tokens: 4000
+
+ablations_path: configs/ablations.yaml

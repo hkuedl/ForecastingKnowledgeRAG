@@ -1,0 +1,6 @@
+# Paths are relative to the repository root.
+manifest_path: data/manifest.json
+input_format: pdf
+paper_ids: []  # Select IDs at the CLI or use --all.
+run_dir: runs/default
+verify_source_hashes: true

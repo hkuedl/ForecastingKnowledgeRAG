@@ -1,0 +1,23 @@
+# Query-time ablations over one frozen knowledge base; full preserves the method.
+full:
+  text: true
+  graph: true
+  normalization: true
+  relation_weighting: true
+  text_to_graph: true
+  graph_to_text: true
+text-only:
+  graph: false
+  text_to_graph: false
+  graph_to_text: false
+graph-only:
+  text: false
+  text_to_graph: false
+no-normalization:
+  normalization: false
+no-relation-weight:
+  relation_weighting: false
+no-text-to-graph:
+  text_to_graph: false
+no-graph-to-text:
+  graph_to_text: false

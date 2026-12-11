@@ -1,0 +1,8 @@
+# Candidate recall and pair adjudication.
+candidate_top_k: 10
+batch_size: 10
+prompt: prompts/concept_normalization.txt
+singleton_for_unmatched: true
+# Directed normalization links connect raw and shared concepts.
+normalization_edges: [normalized_as, has_instance]
+domain_reverse_edges: false

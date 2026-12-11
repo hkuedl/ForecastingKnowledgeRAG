@@ -1,0 +1,11 @@
+# Select models before API-backed execution. Secrets are environment variables only.
+chat:
+  provider: openai_compatible
+  base_url_env: OPENAI_BASE_URL
+  api_key_env: OPENAI_API_KEY
+  model: null
+embedding:
+  provider: openai_compatible
+  base_url_env: OPENAI_BASE_URL
+  api_key_env: OPENAI_API_KEY
+  model: null

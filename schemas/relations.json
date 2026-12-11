@@ -1,0 +1,185 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/Relation",
+  "definitions": {
+    "Relation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "evaluated_in",
+            "addresses",
+            "uses",
+            "reported_in",
+            "normalized_as",
+            "has_instance"
+          ]
+        },
+        "target_id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "domain",
+            "provenance",
+            "normalization"
+          ]
+        },
+        "paper_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EvidenceSpan"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "source_id",
+        "relation",
+        "target_id",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "domain"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "relation": {
+                "enum": [
+                  "evaluated_in",
+                  "addresses",
+                  "uses"
+                ]
+              },
+              "paper_id": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/EvidenceSpan"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "paper_id",
+              "evidence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "provenance"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "relation": {
+                "enum": [
+                  "reported_in"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "normalization"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "relation": {
+                "enum": [
+                  "normalized_as",
+                  "has_instance"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "EvidenceSpan": {
+      "type": "object",
+      "properties": {
+        "paper_id": {
+          "type": "string"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "quote": {
+          "type": "string"
+        },
+        "paragraph_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "paper_id",
+        "pages",
+        "quote"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

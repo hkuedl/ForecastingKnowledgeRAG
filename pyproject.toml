@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forecasting-knowledge-rag"
+version = "0.1.0"
+description = "Evidence-grounded forecasting literature knowledge assistance"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6", "jsonschema>=4", "numpy>=1.24", "tiktoken>=0.7"]
+
+[project.optional-dependencies]
+pdf = ["pymupdf4llm"]
+
+[project.scripts]
+forecasting-rag = "forecasting_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
